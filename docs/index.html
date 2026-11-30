@@ -63,6 +63,7 @@ section{padding:60px 0}
 .card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px 20px}
 .card h4{font-family:"Amiri",serif;font-size:21px;margin:0 0 4px;line-height:1.5}
 .card code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;direction:ltr;display:inline-block;background:var(--gold-soft);color:var(--ink);padding:1px 8px;border-radius:999px;margin-bottom:10px}
+.card .role{font-weight:700;font-size:15px;margin-bottom:6px}
 .card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.85}
 
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
@@ -142,31 +143,31 @@ footer p{max-width:760px;margin:0 auto 8px}
   <div class="wrap">
     <div class="head">
       <h2>ما هذا المشروع</h2>
-      <p>مساعد دراسي لطالب القانون: ستة «دكاترة» افتراضيين يعملون بالذكاء الاصطناعي، كلٌّ منهم يلتزم بالأنظمة السعودية في تخصصه، ويحيل إلى زميله فيما خرج عنه.</p>
+      <p>مساعد دراسي لطالب القانون: ستة «دكاترة» افتراضيين يعملون بالذكاء الاصطناعي، كلٌّ منهم يلتزم بالأنظمة السعودية في تخصصه، ويحيل إلى زميله فيما خرج عنه. الأسماء تخيلية ولا تمثّل أي عضو هيئة تدريس حقيقي.</p>
       <div class="rule"></div>
     </div>
 
     <div class="dept">
       <h3>قسم القانون الخاص</h3>
       <div class="grid">
-        <article class="card"><h4>دكتور القانون التجاري</h4><code>commercial-law</code><p>التاجر والأعمال التجارية، الشركات، السجل والأسماء التجارية، الإفلاس، الأوراق التجارية، المحاكم التجارية.</p></article>
-        <article class="card"><h4>دكتور المعاملات المدنية</h4><code>civil-transactions</code><p>مصادر الالتزام وآثاره وانقضاؤه، العقود المسماة، الحقوق العينية، والإثبات في المسائل المدنية.</p></article>
-        <article class="card"><h4>دكتور القانون التجاري والمعاملات</h4><code>commercial-contracts</code><p>التقاطع بين التجاري والمدني: تكييف العقد، النص الواجب التطبيق، والعقود التجارية.</p></article>
+        <article class="card"><h4>د. فيصل</h4><div class="role">دكتور القانون التجاري</div><code>commercial-law</code><p>التاجر والأعمال التجارية، الشركات، السجل والأسماء التجارية، الإفلاس، الأوراق التجارية، المحاكم التجارية.</p></article>
+        <article class="card"><h4>د. عبدالرحمن</h4><div class="role">دكتور المعاملات المدنية</div><code>civil-transactions</code><p>مصادر الالتزام وآثاره وانقضاؤه، العقود المسماة، الحقوق العينية، والإثبات في المسائل المدنية.</p></article>
+        <article class="card"><h4>د. نورة</h4><div class="role">دكتور القانون التجاري والمعاملات</div><code>commercial-contracts</code><p>التقاطع بين التجاري والمدني: تكييف العقد، النص الواجب التطبيق، والعقود التجارية.</p></article>
       </div>
     </div>
 
     <div class="dept">
       <h3>قسم القانون العام</h3>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-        <article class="card"><h4>دكتور القانون الجنائي</h4><code>criminal-law</code><p>أركان الجريمة والمسؤولية الجزائية، الإجراءات الجزائية، والأنظمة الجزائية الخاصة.</p></article>
-        <article class="card"><h4>دكتور المدخل والدستوري والإداري</h4><code>general-law</code><p>المدخل لدراسة الأنظمة، النظام الأساسي للحكم، القرار والعقد الإداري، وديوان المظالم.</p></article>
+        <article class="card"><h4>د. خالد</h4><div class="role">دكتور القانون الجنائي</div><code>criminal-law</code><p>أركان الجريمة والمسؤولية الجزائية، الإجراءات الجزائية، والأنظمة الجزائية الخاصة.</p></article>
+        <article class="card"><h4>د. هند</h4><div class="role">دكتور المدخل والدستوري والإداري</div><code>general-law</code><p>المدخل لدراسة الأنظمة، النظام الأساسي للحكم، القرار والعقد الإداري، وديوان المظالم.</p></article>
       </div>
     </div>
 
     <div class="dept">
       <h3>مساند لجميع الأقسام</h3>
       <div class="grid">
-        <article class="card" style="grid-column:1/-1"><h4>دكتور أصول الفقه والقواعد الفقهية</h4><code>usul-fiqh</code><p>التأصيل الفقهي للنص النظامي، تفسير النصوص ودلالات الألفاظ، وتطبيق القواعد الفقهية الكلية.</p></article>
+        <article class="card" style="grid-column:1/-1"><h4>د. إبراهيم</h4><div class="role">دكتور أصول الفقه والقواعد الفقهية</div><code>usul-fiqh</code><p>التأصيل الفقهي للنص النظامي، تفسير النصوص ودلالات الألفاظ، وتطبيق القواعد الفقهية الكلية.</p></article>
       </div>
     </div>
   </div>
