@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جامعة الملك سعود للقانون — إهداء</title>
+<meta name="description" content="مشروع تعليمي مستقل مُهدى إلى جامعة الملك سعود: ستة دكاترة افتراضيين يشرحون الأنظمة السعودية لطالب القانون.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ea; --surface:#fffdf8; --ink:#1c2430; --muted:#5d6675;
+  --line:#e3dccb; --navy:#14263f; --navy-ink:#f4efe2; --gold:#a8822f; --gold-soft:#efe4c8;
+  --ok:#2f6b4f; --warn:#8a5a14;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1622; --surface:#16202f; --ink:#ece6d8; --muted:#a3acba;
+    --line:#27344a; --navy:#0b1220; --navy-ink:#f1ead9; --gold:#d3ae5c; --gold-soft:#2a2a22;
+    --ok:#7fc3a0; --warn:#e0b467;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.9}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.serif{font-family:"Amiri","Traditional Arabic","Times New Roman",serif}
+a{color:inherit}
+
+/* hero */
+.hero{background:var(--navy);color:var(--navy-ink);text-align:center;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero::before{top:22px}.hero::after{bottom:22px}
+.eyebrow{letter-spacing:.35em;color:var(--gold);font-size:15px;font-weight:700;margin:0 0 18px}
+.hero h1{font-size:clamp(34px,6.4vw,62px);line-height:1.35;margin:0 0 10px;font-weight:700}
+.hero .to{font-size:clamp(19px,2.6vw,25px);margin:0;opacity:.92}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:28px auto;color:var(--gold)}
+.orn i{display:block;width:74px;height:1px;background:var(--gold);opacity:.7}
+.orn b{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);display:block}
+.ded{max-width:720px;margin:0 auto;font-family:"Amiri",serif;font-size:clamp(19px,2.3vw,23px);line-height:2.15}
+.ded p{margin:0 0 14px}
+.sig{margin-top:30px}
+.sig strong{display:block;font-family:"Amiri",serif;font-size:clamp(21px,2.8vw,27px);color:var(--gold)}
+.sig span{display:block;font-size:15px;opacity:.85}
+
+/* sections */
+section{padding:60px 0}
+.head{text-align:center;margin-bottom:34px}
+.head h2{font-size:clamp(27px,3.8vw,37px);margin:0 0 6px}
+.head p{color:var(--muted);margin:0 auto;max-width:640px}
+.rule{width:56px;height:2px;background:var(--gold);margin:14px auto 0}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-34px;position:relative;z-index:2}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 12px;text-align:center}
+.stat b{display:block;font-family:"Amiri",serif;font-size:38px;line-height:1.2;color:var(--gold)}
+.stat span{font-size:14.5px;color:var(--muted)}
+
+.dept{margin-top:32px}
+.dept h3{font-size:23px;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.dept h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px 20px}
+.card h4{font-family:"Amiri",serif;font-size:21px;margin:0 0 4px;line-height:1.5}
+.card code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;direction:ltr;display:inline-block;background:var(--gold-soft);color:var(--ink);padding:1px 8px;border-radius:999px;margin-bottom:10px}
+.card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.85}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 14px;text-align:center;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;margin:0 auto 10px;background:var(--navy);color:var(--gold);font-family:"Amiri",serif;font-size:20px}
+.step b{display:block;font-family:"Amiri",serif;font-size:20px}
+.step span{font-size:14.5px;color:var(--muted);line-height:1.7;display:block}
+
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 24px}
+.panel h3{font-size:23px;margin:0 0 10px}
+.panel ul{margin:0;padding-inline-start:20px}
+.panel li{margin-bottom:8px}
+.tag{font-weight:700;color:var(--warn);white-space:nowrap}
+.bar{height:12px;border-radius:999px;background:var(--gold-soft);overflow:hidden;margin:14px 0 8px;display:flex}
+.bar i{display:block;height:100%;background:var(--ok);width:70%}
+.legend{display:flex;justify-content:space-between;font-size:14.5px;color:var(--muted)}
+.legend b{color:var(--ink)}
+
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flow .panel{position:relative}
+.flow .n{font-family:"Amiri",serif;color:var(--gold);font-size:17px;font-weight:700}
+
+.cta{text-align:center}
+.btn{display:inline-block;text-decoration:none;background:var(--navy);color:var(--navy-ink);border:1px solid var(--gold);padding:12px 26px;border-radius:999px;font-weight:700;margin:6px}
+.btn.alt{background:transparent;color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.9}
+footer p{max-width:760px;margin:0 auto 8px}
+
+@media (max-width:860px){
+  .grid,.flow{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .grid,.flow,.steps{grid-template-columns:1fr}
+  .hero{padding:56px 0 60px}
+  section{padding:44px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">إهـــداء</p>
+    <h1>جامعة الملك سعود للقانون</h1>
+    <p class="to">إلى جامعة الملك سعود — كلية الحقوق والعلوم السياسية</p>
+    <div class="orn"><i></i><b></b><i></i></div>
+    <div class="ded">
+      <p>إلى الصرح الذي تعلّمنا في قاعاته أن القانون أمانةٌ قبل أن يكون مهنة، وأن النص لا يُقال إلا من مصدره، وأن أول الفقه سؤالٌ حسنُ الصياغة.</p>
+      <p>وإلى طلابه اليوم، الذين يجلسون حيث جلسنا.</p>
+      <p>وفاءٌ يسير لفضلٍ كبير.</p>
+    </div>
+    <div class="sig">
+      <strong>شركة عبدالله علي البكري للمحاماة</strong>
+      <span>وفاءً من أحد خريجي الجامعة · نوفمبر 2026م</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>6</b><span>دكاترة متخصصون</span></div>
+    <div class="stat"><b>3</b><span>أقسام</span></div>
+    <div class="stat"><b>60</b><span>مدخلاً نظامياً مفهرساً</span></div>
+    <div class="stat"><b>5</b><span>خطوات لتطبيق كل واقعة</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>ما هذا المشروع</h2>
+      <p>مساعد دراسي لطالب القانون: ستة «دكاترة» افتراضيين يعملون بالذكاء الاصطناعي، كلٌّ منهم يلتزم بالأنظمة السعودية في تخصصه، ويحيل إلى زميله فيما خرج عنه.</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="dept">
+      <h3>قسم القانون الخاص</h3>
+      <div class="grid">
+        <article class="card"><h4>دكتور القانون التجاري</h4><code>commercial-law</code><p>التاجر والأعمال التجارية، الشركات، السجل والأسماء التجارية، الإفلاس، الأوراق التجارية، المحاكم التجارية.</p></article>
+        <article class="card"><h4>دكتور المعاملات المدنية</h4><code>civil-transactions</code><p>مصادر الالتزام وآثاره وانقضاؤه، العقود المسماة، الحقوق العينية، والإثبات في المسائل المدنية.</p></article>
+        <article class="card"><h4>دكتور القانون التجاري والمعاملات</h4><code>commercial-contracts</code><p>التقاطع بين التجاري والمدني: تكييف العقد، النص الواجب التطبيق، والعقود التجارية.</p></article>
+      </div>
+    </div>
+
+    <div class="dept">
+      <h3>قسم القانون العام</h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <article class="card"><h4>دكتور القانون الجنائي</h4><code>criminal-law</code><p>أركان الجريمة والمسؤولية الجزائية، الإجراءات الجزائية، والأنظمة الجزائية الخاصة.</p></article>
+        <article class="card"><h4>دكتور المدخل والدستوري والإداري</h4><code>general-law</code><p>المدخل لدراسة الأنظمة، النظام الأساسي للحكم، القرار والعقد الإداري، وديوان المظالم.</p></article>
+      </div>
+    </div>
+
+    <div class="dept">
+      <h3>مساند لجميع الأقسام</h3>
+      <div class="grid">
+        <article class="card" style="grid-column:1/-1"><h4>دكتور أصول الفقه والقواعد الفقهية</h4><code>usul-fiqh</code><p>التأصيل الفقهي للنص النظامي، تفسير النصوص ودلالات الألفاظ، وتطبيق القواعد الفقهية الكلية.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>منهج تطبيق الوقائع</h2>
+      <p>كل واقعة تُحلَّل بالترتيب نفسه، عند كل دكتور.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>الوقائع</b><span>المؤثر منها فقط، وما ينقص من معلومات</span></div>
+      <div class="step"><b>المسألة</b><span>السؤال النظامي المطلوب حسمه</span></div>
+      <div class="step"><b>النص النظامي</b><span>النظام والمادة ومصدرها</span></div>
+      <div class="step"><b>التطبيق</b><span>إنزال النص على الوقائع خطوة خطوة</span></div>
+      <div class="step"><b>النتيجة</b><span>الجواب المحدد وما يُحال إلى الزملاء</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>مجلس الأساتذة</h2>
+      <p>حين يكتب الطالب واقعة، لا يجيب عنها دكتور واحد.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="flow">
+      <div class="panel"><span class="n">أولاً</span><h3>التوزيع</h3><p>تُحدَّد التخصصات التي تمسّها الواقعة، وتُحال إلى الدكاترة المعنيين بها فقط.</p></div>
+      <div class="panel"><span class="n">ثانياً</span><h3>الرأي المستقل</h3><p>يطبّق كل دكتور المنهج الخماسي في حدود تخصصه، دون أن يطّلع على رأي زميله.</p></div>
+      <div class="panel"><span class="n">ثالثاً</span><h3>التجميع</h3><p>تقرير واحد: رأي كل دكتور، نقاط الاتفاق، نقاط الاختلاف وسببها، ثم سؤال يختبر فهم الطالب.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>الأمانة العلمية</h2>
+      <p>التوثيق أساس المشروع لا حاشيته.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>قاعدة لا استثناء فيها</h3>
+        <ul>
+          <li>لا يُذكر رقم مادة إلا من نص موجود في مصادر المشروع أو من مصدر رسمي: هيئة الخبراء بمجلس الوزراء، جريدة أم القرى، وزارة العدل.</li>
+          <li>ما لم يُتحقق منه يُكتب بجانبه صراحةً <span class="tag">«غير متحقق»</span>.</li>
+          <li>لا يُنسب إلى النظام ما ليس فيه؛ وإذا لم يُعثر على النص قيل ذلك.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>أين وصل التحقق</h3>
+        <p style="margin:0;color:var(--muted)">أداة إصدار الأنظمة المدرجة في ملفات الدكاترة، حتى نوفمبر 2026م:</p>
+        <div class="bar" role="img" aria-label="42 من 60 متحقق"><i></i></div>
+        <div class="legend"><span><b>42</b> متحقق من أم القرى ووزارة العدل</span><span><b>18</b> غير متحقق</span></div>
+        <p style="margin:12px 0 0;font-size:14.5px;color:var(--muted)">أغلب ما تُحقق منه كان من قرارات رسمية تستشهد بالمرسوم لا من نص المرسوم نفسه، وهذا مبيَّن أمام كل نظام.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" style="padding-top:0">
+  <div class="wrap">
+    <a class="btn" href="https://github.com/aabdullalshehri-hub/smart-judicial-library">المشروع على GitHub</a>
+    <a class="btn alt" href="dedication-letter.md">خطاب الإهداء</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>مشروع تعليمي مستقل مُهدى إلى جامعة الملك سعود تقديراً لها. ليس منتجاً رسمياً للجامعة ولا صادراً عنها ولا معتمداً منها، واسمه تسمية إهداء لا صفة رسمية.</p>
+    <p>محتواه شروح تعليمية وليس استشارة قانونية. مخرجات الذكاء الاصطناعي قد تخطئ، والمرجع دائماً النص الرسمي.</p>
+    <p>شركة عبدالله علي البكري للمحاماة · 2026م</p>
+  </div>
+</footer>
+
+</body>
+</html>
