@@ -171,7 +171,7 @@ function buildLobby() {
     g.strokeStyle = '#caa24f'; g.lineWidth = 12; g.strokeRect(24, 24, w - 48, h - 48); g.lineWidth = 4; g.strokeRect(46, 46, w - 92, h - 92);
     g.fillStyle = '#ffffff'; fitText(g, 'جامعة الملك سعود للقانون', 700, 290, 'Amiri', w - 220); g.fillText('جامعة الملك سعود للقانون', w / 2, h * 0.46);
   });
-  box(4.0, 1.04, 0.06, m.navyDeep, 0, 4.07, 0.03); plane(3.92, 0.99, signMat(t), 0, 4.07, 0.07);
+  box(3.36, 0.88, 0.06, m.navyDeep, 0, 4.02, 0.03); plane(3.3, 0.838, signMat(t), 0, 4.02, 0.07);
   plant(-3.0, 0.9, 1.25); plant(3.0, 0.9, 1.25);
   box(2.4, 0.04, 2.4, m.glow, 0, 4.68, 3.2); pool(0, 0.01, 3.2, 5.5, 5.5);
 }
@@ -198,6 +198,12 @@ function buildCorridor() {
   plane(1.1, 1.1, m.wall, 2.1, 2.75, -12, 0, FACE_NX);
   for (const sx of [-1, 1]) box(0.03, 0.13, L, m.woodDark, sx * 2.085, 0.065, -L / 2);
   for (let z = -2; z > -L; z -= 4) { box(2.5, 0.04, 0.26, m.glow, 0, 3.285, z); pool(0, 0.012, z, 3.6, 3.6); }
+  for (let z = -4; z > -L; z -= 4) box(4.2, 0.1, 0.14, m.wood, 0, 3.25, z);
+  const dado = lam(0xe3d5b9);
+  plane(L, 0.95, dado, -2.094, 0.475, -L / 2, 0, FACE_PX); box(0.025, 0.045, L, m.wood, -2.085, 0.96, -L / 2);
+  for (const [za, zb] of [[0, -11.45], [-12.55, -L]]) {
+    plane(za - zb, 0.95, dado, 2.094, 0.475, (za + zb) / 2, 0, FACE_NX); box(0.025, 0.045, za - zb, m.wood, 2.085, 0.96, (za + zb) / 2);
+  }
 
   for (const d of DOORS) {
     bladeSign(d.side, d.z, d.name, d.spec);
@@ -387,13 +393,13 @@ const OFFICE_LOOK = [6.2, 0.55, -12], HALL_LOOK = [0, 0.95, -37.4], SCREEN_LOOK 
 function path(t) {
   let p, l;
   if (t < 10.8) {                       // من البهو إلى باب د. فيصل
-    const z = lerp(5.5, -12, trap(t / 10.8, 0.08, 0.16));
+    const z = lerp(7.2, -12, trap(t / 10.8, 0.08, 0.16));
     p = [lerp(0, -0.5, smooth((t - 7.5) / 3.3)), 1.62, z];
     l = [0, 1.5, z - 12];
-    l = mix3(l, [0, 3.6, 0], 1 - smooth(t / 2.8));
-    l = mix3(l, [1.36, 2.5, -4.3], 0.82 * bell(t, 2.6, 5.2));
-    l = mix3(l, [-1.36, 2.5, -7.8], 0.82 * bell(t, 4.7, 7.2));
-    l = mix3(l, [1.36, 2.5, -11.3], 0.82 * bell(t, 6.6, 9.0));
+    l = mix3(l, [0, 3.7, 0], 1 - smooth((t - 0.9) / 2.2));
+    l = mix3(l, [1.36, 2.5, -4.3], 0.82 * bell(t, 3.1, 5.6));
+    l = mix3(l, [-1.36, 2.5, -7.8], 0.82 * bell(t, 5.1, 7.4));
+    l = mix3(l, [1.36, 2.5, -11.3], 0.82 * bell(t, 6.9, 9.1));
   } else if (t < 12.4) {                // الالتفات إلى الباب
     p = [-0.5, 1.62, -12];
     l = mix3([0, 1.5, -24], [6.2, 0.95, -12], smooth((t - 10.8) / 1.6));
