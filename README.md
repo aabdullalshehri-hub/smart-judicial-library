@@ -6,7 +6,7 @@
 
 تقدّمه **شركة عبدالله علي البكري للمحاماة** وفاءً من أحد خريجي الجامعة
 
-**[طريقة الاستخدام](docs/usage.md)** · [الفيديو التعريفي](docs/video/ksu-law-promo.mp4) · [نص الإهداء](DEDICATION.md) · [الصفحة التعريفية](docs/index.html) · [خطاب الإهداء](docs/dedication-letter.md)
+**[طريقة الاستخدام](docs/usage.md)** · [جولة ثلاثية الأبعاد](docs/video/ksu-law-tour.mp4) · [الفيديو التعريفي](docs/video/ksu-law-promo.mp4) · [نص الإهداء](DEDICATION.md) · [الصفحة التعريفية](docs/index.html) · [خطاب الإهداء](docs/dedication-letter.md)
 
 <sub>مشروع تعليمي مستقل، ليس منتجاً رسمياً لجامعة الملك سعود ولا معتمداً منها.</sub>
 
