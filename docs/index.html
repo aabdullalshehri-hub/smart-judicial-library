@@ -87,6 +87,15 @@ section{padding:60px 0}
 .flow .panel{position:relative}
 .flow .n{font-family:"Amiri",serif;color:var(--gold);font-size:17px;font-weight:700}
 
+.use{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center}
+.use video{width:100%;aspect-ratio:9/16;border-radius:18px;border:1px solid var(--line);background:var(--navy);display:block}
+.use-steps{display:grid;gap:14px}
+.use-steps .panel{padding:16px 22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.use-steps .n{width:50px;height:50px;border-radius:50%;background:var(--navy);color:var(--gold);border:1px solid var(--gold);display:grid;place-items:center;font-family:"Amiri",serif;font-size:28px;font-weight:700;line-height:1;padding-bottom:5px}
+.use-steps .panel h3{margin:0 0 2px;font-size:21px}
+.use-steps .panel p{margin:0;color:var(--muted);font-size:15.5px}
+.use-steps .btn{justify-self:start}
+@media (max-width:700px){.use{grid-template-columns:1fr}.use video{max-width:300px;margin:0 auto}}
 .cta{text-align:center}
 .btn{display:inline-block;text-decoration:none;background:var(--navy);color:var(--navy-ink);border:1px solid var(--gold);padding:12px 26px;border-radius:999px;font-weight:700;margin:6px}
 .btn.alt{background:transparent;color:var(--ink)}
@@ -227,6 +236,25 @@ footer p{max-width:760px;margin:0 auto 8px}
         <div class="bar" role="img" aria-label="42 من 60 متحقق"><i></i></div>
         <div class="legend"><span><b>42</b> متحقق من أم القرى ووزارة العدل</span><span><b>18</b> غير متحقق</span></div>
         <p style="margin:12px 0 0;font-size:14.5px;color:var(--muted)">أغلب ما تُحقق منه كان من قرارات رسمية تستشهد بالمرسوم لا من نص المرسوم نفسه، وهذا مبيَّن أمام كل نظام.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>طريقة الاستخدام</h2>
+      <p>ثلاث خطوات من الصفر إلى أول سؤال. يحتاج اشتراكاً مدفوعاً في Claude.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="use">
+      <video controls playsinline preload="none" poster="video/poster.jpg" src="video/ksu-law-promo.mp4" aria-label="الفيديو التعريفي"></video>
+      <div class="use-steps">
+        <div class="panel"><span class="n">١</span><div><h3>ثبّت Claude Code</h3><p>تطبيق سطح المكتب أو الطرفية، من الصفحة الرسمية.</p></div></div>
+        <div class="panel"><span class="n">٢</span><div><h3>نزّل المشروع</h3><p>من GitHub: زر Code ثم Download ZIP، وافتح المجلد في Claude Code.</p></div></div>
+        <div class="panel"><span class="n">٣</span><div><h3>اكتب سؤالك أو واقعتك</h3><p>بالعربية، دون أوامر خاصة. الدكتور المختص يجيبك ثم يسألك.</p></div></div>
+        <a class="btn" href="usage.md">دليل الاستخدام الكامل</a>
       </div>
     </div>
   </div>
