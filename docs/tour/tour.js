@@ -1,7 +1,8 @@
 // جولة ثلاثية الأبعاد: ممر الجامعة ← مكتب د. فيصل ← قاعة مجلس الأساتذة.
 // المشهد كله مرسوم بالكود (three.js) بأشكال بسيطة؛ لا يمثّل مبنى حقيقياً ولا أشخاصاً حقيقيين.
 // الدالة renderAt(t) ترسم اللقطة عند الثانية t، فيخرج الفيديو ثابت السرعة عند التصدير.
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from 'three';
+import { loadAvatar } from './avatars.js';
 
 export const DURATION = 60;
 const W = 1080, H = 1920;
@@ -128,33 +129,22 @@ function closedDoor(side, z) {
   box(0.09, 0.09, 1.19, m.woodDark, x, 2.25, z);
 }
 
-// ---------- الدكتور: هيئة مجرّدة برداء وقبعة تخرّج ----------
-function makeDoctor(gownColor) {
-  const outer = new THREE.Group(); const body = new THREE.Group(); outer.add(body);
-  const gown = lam(gownColor);
-  const torso = cyl(0.17, 0.27, 0.64, gown, 0, 0.32, 0, body, 22);
-  const sh = sph(0.2, gown, 0, 0.61, 0, body); sh.scale.set(1.34, 0.56, 0.96);
-  for (const sx of [-1, 1]) {
-    const st = box(0.07, 0.5, 0.02, m.gold, sx * 0.085, 0.37, 0.205, body); st.rotation.set(-0.17, 0, sx * -0.13);
-    const arm = cyl(0.055, 0.05, 0.44, gown, sx * 0.25, 0.39, 0.2, body, 10); arm.rotation.set(1.15, 0, sx * 0.25);
-    sph(0.055, m.skin, sx * 0.19, 0.3, 0.41, body);
-  }
-  const head = new THREE.Group(); head.position.y = 0.86; body.add(head);
-  cyl(0.055, 0.062, 0.1, m.skin, 0, -0.12, 0, head, 12);
-  sph(0.14, m.skin, 0, 0, 0, head);
-  for (const sx of [-1, 1]) sph(0.017, m.ink, sx * 0.05, 0.015, 0.128, head);
-  cyl(0.126, 0.142, 0.08, m.ink, 0, 0.115, 0, head, 20);
-  const board = box(0.4, 0.022, 0.4, m.ink, 0, 0.166, 0, head); board.rotation.y = Math.PI / 4;
-  sph(0.02, m.gold, 0, 0.182, 0, head);
-  cyl(0.008, 0.015, 0.2, m.gold, 0.2, 0.08, 0.1, head, 6);
-  const mark = new THREE.Mesh(new THREE.OctahedronGeometry(0.085), basic({ color: 0xe9c66a, fog: false }));
-  mark.position.y = 1.26; mark.scale.setScalar(0); body.add(mark);
-  outer.userData = { body, head, mark, talk: [], phase: Math.random() * 6 };
-  return outer;
-}
+// ---------- الدكاترة: نماذج بشرية جالسة، تتحرك رؤوسها وأفواهها عند الكلام ----------
+const AVATARS = {
+  'د. فيصل': ['faisal', { hair: true }],
+  'د. عبدالرحمن': ['abdulrahman', {}],
+  'د. خالد': ['khalid', {}],
+  'د. سلطان': ['sultan', { hair: true }],
+  'د. إبراهيم': ['ibrahim', {}],
+  'د. نورة': ['noura', { hijab: 0xd9cdb8 }],
+};
 const doctors = [];
-function placeDoctor(color, x, y, z, yaw, talk, phase) {
-  const d = makeDoctor(color); d.position.set(x, y, z); d.rotation.y = yaw; d.userData.talk = talk; d.userData.phase = phase;
+async function placeDoctor(name, x, y, z, yaw, talk, phase, seen, showMark = true) {
+  const [key, opts] = AVATARS[name];
+  const d = await loadAvatar(key, opts); d.position.set(x, y, z); d.rotation.y = yaw;
+  const mark = new THREE.Mesh(new THREE.OctahedronGeometry(0.065), basic({ color: 0xe9c66a, fog: false }));
+  mark.scale.setScalar(0); mark.visible = showMark; d.add(mark);
+  Object.assign(d.userData, { talk, phase, mark, seen });
   scene.add(d); doctors.push(d); return d;
 }
 
@@ -182,7 +172,7 @@ const DOORS = [
   { side: -1, z: -8.5, name: 'د. عبدالرحمن', spec: 'المعاملات المدنية' },
   { side: 1, z: -12, name: 'د. فيصل', spec: 'القانون التجاري', open: true },
   { side: -1, z: -15.5, name: 'د. خالد', spec: 'القانون الجنائي' },
-  { side: 1, z: -19, name: 'الدستوري والإداري', spec: 'المدخل للقانون' },
+  { side: 1, z: -19, name: 'د. سلطان', spec: 'الدستوري والإداري' },
   { side: -1, z: -22.5, name: 'د. إبراهيم', spec: 'أصول الفقه' },
 ];
 let officeDoor, hallL, hallR;
@@ -235,7 +225,7 @@ function buildCorridor() {
 }
 
 // ================= مكتب د. فيصل =================
-function buildOffice() {
+async function buildOffice() {
   const cz = -12, x0 = 2.1, x1 = 7.3, z0 = cz - 2.6, z1 = cz + 2.6, cx = (x0 + x1) / 2;
   plane(5.2, 5.2, m.woodFloor, cx, 0.004, cz, FLOOR); plane(5.2, 5.2, m.ceil, cx, 3.3, cz, CEIL);
   plane(5.2, 3.3, m.wallWarm, x1, 1.65, cz, 0, FACE_NX);
@@ -284,7 +274,7 @@ function buildOffice() {
 
   // الكرسي والدكتور
   box(0.1, 1.05, 0.62, m.cushion, 6.56, 1.0, cz); box(0.5, 0.1, 0.56, m.cushion, 6.3, 0.5, cz); cyl(0.04, 0.04, 0.48, m.metal, 6.3, 0.24, cz, scene, 8);
-  placeDoctor(0x23568f, 6.2, 0.52, cz, -Math.PI / 2, [[16.2, 24.3]], 0.4);
+  await placeDoctor('د. فيصل', 6.22, 0, cz, -Math.PI / 2, [[16.2, 24.3]], 0.4, [9, 25.2], false);
 
   // نافذة يسار الكاميرا، وشهادات يمينها
   const sky = tex(256, 256, (g, w, h) => {
@@ -311,7 +301,7 @@ function buildOffice() {
 
 // ================= قاعة مجلس الأساتذة =================
 let screenB;
-function buildHall() {
+async function buildHall() {
   const zf = -27, zb = -40, Hh = 4.8, cz = (zf + zb) / 2, D = zf - zb;
   plane(10, D, m.navy, 0, 0.004, cz, FLOOR); plane(10, D, m.ceil, 0, Hh, cz, CEIL);
   plane(D, Hh, m.wall, -5, Hh / 2, cz, 0, FACE_PX); plane(D, Hh, m.wall, 5, Hh / 2, cz, 0, FACE_NX);
@@ -332,23 +322,27 @@ function buildHall() {
     plane(1.15, 3.2, signMat(banner(wd)), s * 4.97, 2.5, z, 0, s > 0 ? FACE_NX : FACE_PX));
 
   // المنصة والطاولة
-  box(7, 0.25, 3.9, m.wood, 0, 0.125, -37.55); box(7.04, 0.05, 0.06, m.gold, 0, 0.25, -35.6);
-  box(4.6, 0.07, 0.9, m.woodDark, 0, 1.04, -36.95); box(4.6, 0.78, 0.05, m.navyDeep, 0, 0.64, -36.52);
-  box(4.6, 0.04, 0.055, m.gold, 0, 0.98, -36.515); box(4.6, 0.04, 0.055, m.gold, 0, 0.3, -36.515);
-  const seat = [
-    { x: 1.4, name: 'د. فيصل', color: 0x23568f, talk: [[33.6, 36.0]] },
-    { x: 0, name: 'د. عبدالرحمن', color: 0x2f7b57, talk: [[36.2, 38.6]] },
-    { x: -1.4, name: 'د. خالد', color: 0x9a4233, talk: [[38.8, 41.4]] },
+  box(8.2, 0.25, 3.9, m.wood, 0, 0.125, -37.55); box(8.24, 0.05, 0.06, m.gold, 0, 0.25, -35.6);
+  box(6.3, 0.07, 0.9, m.woodDark, 0, 1.04, -36.95); box(6.3, 0.78, 0.05, m.navyDeep, 0, 0.64, -36.52);
+  box(6.3, 0.04, 0.055, m.gold, 0, 0.98, -36.515); box(6.3, 0.04, 0.055, m.gold, 0, 0.3, -36.515);
+  // الستة على الطاولة من يمين الشاشة إلى يسارها؛ الثلاثة في الوسط هم المتحدثون في الواقعة
+  const seats = [
+    { x: 2.5, name: 'د. نورة', talk: [] },
+    { x: 1.5, name: 'د. فيصل', talk: [[33.9, 36.6]] },
+    { x: 0.5, name: 'د. عبدالرحمن', talk: [[37.0, 39.7]] },
+    { x: -0.5, name: 'د. خالد', talk: [[40.1, 42.8]] },
+    { x: -1.5, name: 'د. سلطان', talk: [] },
+    { x: -2.5, name: 'د. إبراهيم', talk: [] },
   ];
-  seat.forEach((s, i) => {
+  await Promise.all(seats.map((s, i) => {
     const t = tex(640, 190, (g, w, h) => {
       g.fillStyle = '#fffdf8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#caa24f'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20);
       g.fillStyle = '#16294a'; fitText(g, s.name, 700, 132, 'Amiri', w - 60); g.fillText(s.name, w / 2, h * 0.47);
     });
-    plane(0.92, 0.27, signMat(t), s.x, 0.66, -36.49);
-    box(0.62, 1.1, 0.1, m.cushion, s.x, 1.3, -37.75);
-    placeDoctor(s.color, s.x, 0.77, -37.4, 0, s.talk, i * 1.7);
-  });
+    plane(0.8, 0.235, signMat(t), s.x, 0.66, -36.49);
+    box(0.6, 1.15, 0.1, m.cushion, s.x, 1.25, -37.95);
+    return placeDoctor(s.name, s.x, 0.25, -37.66, 0, s.talk, i * 1.7, [24.4, DURATION + 1]);
+  }));
 
   // الشاشة: الواقعة، ثم قاعدة التوثيق
   const sCase = tex(1600, 900, (g, w, h) => {
@@ -388,10 +382,10 @@ function trap(u, a, d) {
   if (u < a) s = u * u / (2 * a); else if (u <= 1 - d) s = a / 2 + (u - a); else { const q = u - (1 - d); s = a / 2 + (1 - d - a) + q - q * q / (2 * d); }
   return s / area;
 }
-const OFFICE_LOOK = [6.2, 0.55, -12], HALL_LOOK = [0, 0.95, -37.4], SCREEN_LOOK = [0, 2.85, -39.9];
+const OFFICE_LOOK = [6.2, 0.55, -12], HALL_LOOK = [0.5, 0.95, -37.4], SCREEN_LOOK = [0, 2.85, -39.9];
 
 function path(t) {
-  let p, l;
+  let p, l, fov = 68;
   if (t < 10.8) {                       // من البهو إلى باب د. فيصل
     const z = lerp(7.2, -12, trap(t / 10.8, 0.08, 0.16));
     p = [lerp(0, -0.5, smooth((t - 7.5) / 3.3)), 1.62, z];
@@ -409,33 +403,37 @@ function path(t) {
     l = mix3([6.2, 0.95, -12], OFFICE_LOOK, k);
   } else if (t < 33.4) {                // بقية الممر ثم دخول القاعة
     const z = lerp(-13.5, -31.2, trap((t - 24.6) / 8.8, 0.06, 0.2));
-    p = [0, 1.62, z];
+    p = [0.5 * smooth((t - 31.4) / 2.6), 1.62, z];
     l = [0, 1.5, z - 12];
     l = mix3(l, [1.36, 2.5, -18.3], 0.82 * bell(t, 24.0, 26.3));
     l = mix3(l, [-1.36, 2.5, -21.8], 0.82 * bell(t, 25.6, 27.9));
     l = mix3(l, HALL_LOOK, smooth((t - 29.4) / 3.6));
-  } else {                              // المجلس، ثم الشاشة
-    const up = smooth((t - 46) / 1.8);
-    const z = lerp(-31.2, -32.4, smooth((t - 33.4) / 12.6)) - up * 0.5 - clamp01((t - 47.8) / 12.2) * 0.4;
-    p = [Math.sin(t * 0.35) * 0.05, 1.62, z];
-    l = mix3(HALL_LOOK, SCREEN_LOOK, up);
+  } else {                              // المجلس: لقطة قريبة لكل متحدث، ثم الشاشة
+    const up = smooth((t - 46.2) / 1.8);
+    const z = lerp(-31.2, -32.4, smooth((t - 33.4) / 2)) - up * 0.5 - clamp01((t - 48) / 12) * 0.4;
+    // [لحظة الانتقال، موضع الدكتور على الطاولة، مقدار التقريب]
+    const keys = [[33.6, 1.5, 1], [36.7, 0.5, 1], [39.8, -0.5, 1], [42.9, 0.5, 0]];
+    let fx = 0.5, zoom = 0;
+    for (const [at, x, zm] of keys) { const k = smooth((t - at) / 0.8); fx = lerp(fx, x, k); zoom = lerp(zoom, zm, k); }
+    p = [0.5 + (fx - 0.5) * 0.55 * zoom + Math.sin(t * 0.35) * 0.04, 1.62, z];
+    l = mix3([lerp(HALL_LOOK[0], fx, zoom), lerp(HALL_LOOK[1], 1.1, zoom), -37.6], SCREEN_LOOK, up);
+    fov = lerp(68, 37, zoom);
   }
-  return { p, l };
+  return { p, l, fov };
 }
 const speakAmount = (windows, t) => windows.reduce((mx, [a, b]) => Math.max(mx, Math.min(smooth((t - a) / 0.35), smooth((b - t) / 0.35))), 0);
 
 export function renderAt(t) {
   officeDoor.rotation.y = 1.78 * smooth((t - 11.1) / 1.4);
   const hd = smooth((t - 28.4) / 1.6); hallL.rotation.y = 1.75 * hd; hallR.rotation.y = -1.75 * hd;
-  screenB.material.opacity = smooth((t - 46.1) / 0.9);
+  screenB.material.opacity = smooth((t - 46.3) / 0.9);
 
   for (const d of doctors) {
     const u = d.userData, k = speakAmount(u.talk, t);
-    u.head.rotation.y = Math.sin(t * 0.7 + u.phase) * 0.09 * (1 - k * 0.6);
-    u.head.rotation.x = k * (0.05 + Math.sin(t * 8.2) * 0.05 + Math.sin(t * 5.1) * 0.025);
-    u.body.rotation.x = k * 0.07;
-    u.body.position.y = Math.sin(t * 1.3 + u.phase) * 0.004;
-    u.mark.scale.setScalar(k); u.mark.rotation.y = t * 2.2; u.mark.position.y = 1.27 + Math.sin(t * 3) * 0.02;
+    d.visible = t >= u.seen[0] && t <= u.seen[1];
+    if (!d.visible) continue;
+    u.animate(t, k, u.phase);
+    u.mark.scale.setScalar(k); u.mark.rotation.y = t * 2.2; u.mark.position.y = 1.6 + Math.sin(t * 3) * 0.015;
   }
 
   const c = path(t), a = path(t - 0.03), b = path(t + 0.03);
@@ -443,6 +441,7 @@ export function renderAt(t) {
   const bob = Math.sin(t * Math.PI * 2 * 1.75) * 0.02 * Math.min(1, speed / 1.8);
   camera.position.set(c.p[0], c.p[1] + bob, c.p[2]);
   camera.lookAt(c.l[0], c.l[1] + bob * 0.5, c.l[2]);
+  if (camera.fov !== c.fov) { camera.fov = c.fov; camera.updateProjectionMatrix(); }
   renderer.render(scene, camera);
 }
 
@@ -450,5 +449,5 @@ export async function build() {
   await document.fonts.ready;
   await Promise.all(['700 80px Amiri', '500 80px Tajawal', '700 80px Tajawal', '800 80px Tajawal']
     .map((f) => document.fonts.load(f, 'جامعة الملك سعود للقانون د. ١٢٣')));
-  buildLobby(); buildCorridor(); buildOffice(); buildHall();
+  buildLobby(); buildCorridor(); await Promise.all([buildOffice(), buildHall()]);
 }

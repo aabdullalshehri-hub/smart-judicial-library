@@ -92,13 +92,14 @@ body{display:grid;place-items:center}
 .page{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;gap:22px}
 .page.one{opacity:0;animation:ov var(--len) linear var(--s) both}
 /* 6 المجلس */
-.o6{top:1040px;gap:20px}
+.o6t{top:1110px}
+.o6{top:1200px}
 .tag{background:rgba(13,25,45,.93);color:var(--gold2);border-radius:999px;padding:8px 36px;font-size:34px;font-weight:700;border:2px solid var(--gold)}
-.op{width:100%;padding:18px 30px 22px;text-align:right;display:flex;gap:22px;align-items:center}
-.op i{flex:none;width:26px;height:92px;border-radius:13px;display:block}
-.op b{display:block;font-family:"Amiri",serif;font-size:42px;line-height:1.4}
+.op{width:100%;padding:24px 34px 28px;text-align:right;display:flex;gap:24px;align-items:center}
+.op i{flex:none;width:26px;height:120px;border-radius:13px;display:block}
+.op b{display:block;font-family:"Amiri",serif;font-size:50px;line-height:1.4}
 .op b span{font-family:"Tajawal",sans-serif;font-size:27px;font-weight:700;color:var(--muted);margin-inline-start:10px}
-.op p{font-size:35px;font-weight:500;line-height:1.55}
+.op p{font-size:40px;font-weight:500;line-height:1.55}
 .o6b{top:1070px}
 .report{width:100%;padding:26px 38px 30px;text-align:right}
 .report small{display:block;font-size:30px;font-weight:800;color:#8a6a1f;margin-bottom:6px}
@@ -181,24 +182,28 @@ body{display:grid;place-items:center}
     </div>
   </div>
 
-  <!-- 6 · المجلس: كل دكتور من زاويته -->
-  <div class="ov o6" style="--s:33.5s;--len:8s">
-    <span class="tag a pop" style="--d:.1s">كل دكتور ينظر من زاويته</span>
-    <div class="card op a fromR" style="--d:.3s"><i style="background:#23568f"></i><div><b>د. فيصل<span>تجاري</span></b><p>أنظر في مسؤولية الشريك تجاه الشركة والشركاء.</p></div></div>
-    <div class="card op a fromR" style="--d:2.8s"><i style="background:#2f7b57"></i><div><b>د. عبدالرحمن<span>مدني</span></b><p>أنظر في التعويض عن الضرر الذي لحق الشركة.</p></div></div>
-    <div class="card op a fromR" style="--d:5.4s"><i style="background:#9a4233"></i><div><b>د. خالد<span>جنائي</span></b><p>أنظر في الشيك بلا رصيد: هل اكتملت أركان الجريمة؟</p></div></div>
+  <!-- 6 · المجلس: لقطة قريبة لكل دكتور ورأيه، ثم التقرير -->
+  <div class="ov o6t" style="--s:33.7s;--len:9.1s"><span class="tag a pop" style="--d:.1s">كل دكتور ينظر من زاويته</span></div>
+  <div class="ov o6" style="--s:33.9s;--len:2.9s">
+    <div class="card op a fromR" style="--d:.1s"><i style="background:#23568f"></i><div><b>د. فيصل<span>تجاري</span></b><p>أنظر في مسؤولية الشريك تجاه الشركة والشركاء.</p></div></div>
   </div>
-  <div class="ov o6b" style="--s:41.6s;--len:4.4s">
+  <div class="ov o6" style="--s:37s;--len:2.9s">
+    <div class="card op a fromR" style="--d:.1s"><i style="background:#2f7b57"></i><div><b>د. عبدالرحمن<span>مدني</span></b><p>أنظر في التعويض عن الضرر الذي لحق الشركة.</p></div></div>
+  </div>
+  <div class="ov o6" style="--s:40.1s;--len:2.9s">
+    <div class="card op a fromR" style="--d:.1s"><i style="background:#9a4233"></i><div><b>د. خالد<span>جنائي</span></b><p>أنظر في الشيك بلا رصيد: هل اكتملت أركان الجريمة؟</p></div></div>
+  </div>
+  <div class="ov o6b" style="--s:43.1s;--len:3.2s">
     <div class="card report a" style="--d:.1s">
       <small>ثم تقرير واحد يجمع آراءهم</small>
-      <div class="row a fromR" style="--d:.6s"><i class="y">✓</i>نقاط الاتفاق</div>
-      <div class="row a fromR" style="--d:1s"><i class="n">≠</i>نقاط الاختلاف وسببها</div>
-      <div class="row a fromR" style="--d:1.4s"><i class="t">؟</i>سؤال يختبر فهمك</div>
+      <div class="row a fromR" style="--d:.4s"><i class="y">✓</i>نقاط الاتفاق</div>
+      <div class="row a fromR" style="--d:.7s"><i class="n">≠</i>نقاط الاختلاف وسببها</div>
+      <div class="row a fromR" style="--d:1s"><i class="t">؟</i>سؤال يختبر فهمك</div>
     </div>
   </div>
 
   <!-- 7 · الأمانة العلمية -->
-  <div class="ov o7" style="--s:46.5s;--len:4.9s">
+  <div class="ov o7" style="--s:46.7s;--len:4.7s">
     <div class="panel">
       <h2 class="h a" style="--d:.3s">وما لم يتحقق منه…<br><span style="color:var(--gold2)">يقولها بصراحة</span></h2>
       <div class="stampbox a stamp" style="--d:1.4s">غير متحقق</div>
@@ -228,6 +233,7 @@ body{display:grid;place-items:center}
   addEventListener('resize', fit, {once:true});
 })();
 </script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
 import { build, renderAt, DURATION } from './tour.js';
 await build();
